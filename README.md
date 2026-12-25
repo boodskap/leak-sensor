@@ -15,7 +15,7 @@ A small battery puck that lies on the floor under a sink, a washing machine or a
 - **Runs about a year on a charge.** That is [worked out, not measured](#battery-life).
 - **Snaps out to charge.** Lift it out of its cradle, open the rubber plug and use any USB-C cable and charger.
 - **Small.** 73 × 42 × 27 mm, or 100 × 47 mm on the floor with the cradle.
-- **Home receiver or LoRaWAN.** Each puck can use either, and you can switch it later without opening it.
+- **Home receiver or LoRaWAN.** Each puck can use either, and you can switch it later without opening it. Both can pass the readings on to [Boodskap](https://boodskap.io), an IoT platform.
 
 ```mermaid
 flowchart LR
