@@ -1,0 +1,41 @@
+partdown 3
+part "Lid" {
+  use tub = part("tub.part")
+  material "PETG"
+  color "#2f8f83"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "ASA"
+  let low = tub.rim
+  param thick = 2 mm in 1.6..4 mm "Thickness"
+
+  // Flat plate, printed with its top on the bed
+  sketch plan on xy(low) { outline = rect(tub.length, tub.width, corner: 5 mm) }
+  plate = extrude(plan, thick)
+  // Lip that drops inside the tub on three sides. The fourth is left open for the USB socket
+  sketch lip_plan on plate.bottom {
+    outer = rect(tub.length - 4.5 mm, tub.width - 4.5 mm, corner: 2.75 mm)
+    inner = rect(tub.length - 6.9 mm, tub.width - 6.9 mm, corner: 1.55 mm)
+    open_end = rect(4 mm, 26 mm, center: [tub.in_x, 0])
+    ring = outer - inner - open_end
+  }
+  lip = extrude(lip_plan, 2 mm)
+  // Blocks that the side screws bite into
+  let block_y = tub.in_y - 0.25 mm - 3 mm
+  sketch block_plan on plate.bottom { blocks = repeat(rect(6 mm, 6 mm), at: [[-26.5 mm, block_y], [26.5 mm, block_y], [26.5 mm, -block_y], [-26.5 mm, -block_y]]) }
+  blocks = extrude(block_plan, 6 mm)
+  frame f1 = place(origin: [-26.5 mm, -tub.in_y, tub.screw_z], z: [0, -1, 0])
+  frame f2 = place(origin: [26.5 mm, -tub.in_y, tub.screw_z], z: [0, -1, 0])
+  frame b1 = place(origin: [-26.5 mm, tub.in_y, tub.screw_z], z: [0, 1, 0])
+  frame b2 = place(origin: [26.5 mm, tub.in_y, tub.screw_z], z: [0, 1, 0])
+  pilot_f1 = hole(f1, at: [0, 0], d: 2.1 mm, depth: 7 mm)
+  pilot_f2 = hole(f2, at: [0, 0], d: 2.1 mm, depth: 7 mm)
+  pilot_b1 = hole(b1, at: [0, 0], d: 2.1 mm, depth: 7 mm)
+  pilot_b2 = hole(b2, at: [0, 0], d: 2.1 mm, depth: 7 mm)
+  // Water drop on the top, sunk so that the lid still prints flat
+  sketch drop_plan on plate.top {
+    drop = path([0, 12 mm], line([-6.06 mm, -0.5 mm]), arc([6.06 mm, -0.5 mm], center: [0, -4 mm], way: ccw))
+  }
+  drop = cut(drop_plan, depth: 0.6 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.top, at: [0, 8 mm])
+}

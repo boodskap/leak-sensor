@@ -1,0 +1,39 @@
+partdown 3
+assembly "Water leak puck" {
+  use cradle = part("cradle.part")
+  use tub = part("tub.part")
+  use lid = part("lid.part")
+  use feet = part("foot.part", copies: 4)
+  use contacts = part("contact.part", copies: 4)
+  use usb_plug = part("usb_plug.part")
+  use battery = part("battery.part")
+  use radio = part("radio.part")
+  use buzzer = part("buzzer.part")
+  use side_screws = part("side_screw.part", copies: 2)
+  use back_side_screws = part("side_screw.part", copies: 2)
+  use lead_probe = part("lead_probe.part")
+  use lead_feet = part("foot.part", copies: 4)
+  use lead_contacts = part("contact.part", copies: 2)
+
+  joint lid_on = fixed(tub.home, lid.home, same_way: true)
+  // The puck lifts straight out of its cradle to be charged
+  joint snap = prismatic(cradle.home, tub.home, same_way: true, limit: 0..45 mm, at: 0 mm)
+  joint plug_in = fixed(tub.home, usb_plug.home, same_way: true)
+  joint feet_on = fixed(tub.foot_places, feet.peg_end)
+  joint contacts_on = fixed(tub.contacts, contacts.seat)
+
+  joint battery_in = fixed(tub.battery_at, battery.foot)
+  joint radio_in = fixed(tub.radio_at, radio.foot)
+  joint buzzer_in = fixed(tub.buzzer_at, buzzer.face)
+  joint screws_in = fixed(tub.screw_places, side_screws.seat, same_way: true)
+  joint back_screws_in = fixed(tub.screw_places_back, back_side_screws.seat, same_way: true)
+
+  fit lid_threads = threaded(side_screws, lid, pitch: 0.45 mm)
+  fit back_lid_threads = threaded(back_side_screws, lid, pitch: 0.45 mm)
+
+  // The optional probe on a lead stands beside the puck
+  frame beside = place(origin: [0, -55 mm, 0], z: [0, 0, 1])
+  joint probe_at = fixed(beside, lead_probe.home, same_way: true)
+  joint lead_feet_on = fixed(lead_probe.foot_places, lead_feet.peg_end)
+  joint lead_contacts_on = fixed(lead_probe.contacts, lead_contacts.seat)
+}

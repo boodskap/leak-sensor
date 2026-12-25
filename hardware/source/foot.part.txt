@@ -1,0 +1,17 @@
+partdown 3
+part "Foot" {
+  use tub = part("tub.part")
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#2f8f83"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+  // Pad whose height sets how thin a film of water is felt
+  sketch pad_plan on xy { pad = circle(d: 7 mm) }
+  pad = extrude(pad_plan, tub.feet)
+  // Peg that is glued into the tub
+  sketch peg_plan on pad.top { peg = circle(d: 4 mm) }
+  peg = extrude(peg_plan, 1 mm)
+  // 0.2 above the peg: room for glue in the 1.2 deep seat
+  frame peg_end = place(origin: [0, 0, tub.feet + 1.2 mm], z: [0, 0, 1])
+  frame print_bed = place(pad.bottom, at: [0, 0])
+}

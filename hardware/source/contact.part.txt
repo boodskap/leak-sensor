@@ -1,0 +1,17 @@
+partdown 3
+part "Water contact" {
+  bought
+  designation "Stainless M3 × 8 pan head screw with nut and solder tag"
+  material "304 stainless"
+  color "#c9ccd1"
+  // Head that hangs above the floor
+  sketch head_plan on xy { head = circle(d: 6 mm) }
+  head = extrude(head_plan, 2.4 mm, down: true)
+  soft = fillet(edges(head.end, head.sides), 1 mm)
+  sketch shank_plan on xy { shank = circle(d: 3 mm) }
+  shank = extrude(shank_plan, 8 mm)
+  // Nut and solder tag inside the tub, over a 2 mm floor
+  sketch nut_plan on xy(2 mm) { nut = ngon(6, across: 5.5 mm) }
+  nut = extrude(nut_plan, 2.9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

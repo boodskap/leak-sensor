@@ -1,0 +1,28 @@
+partdown 3
+part "Lead probe, optional" {
+  use tub = part("tub.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "ASA"
+  param length = 36 mm in 34..60 mm "Length"
+  param width = 19 mm in 18..30 mm "Width"
+  let feet = tub.feet
+  // Small open box that is filled with silicone once it is wired
+  sketch skin_plan on xy(feet) { outline = rect(length, width, corner: 4 mm) }
+  skin = extrude(skin_plan, 9 mm)
+  foot_edge = chamfer(edges(skin.bottom, skin.sides), 0.6 mm)
+  sketch room_plan on skin.top { room = rect(length - 4 mm, width - 4 mm, corner: 2 mm) }
+  room = cut(room_plan, depth: 7 mm)
+  // The same two contacts and feet as the puck
+  let contact_points = [[-4.5 mm, 0, feet], [4.5 mm, 0, feet]]
+  let foot_points = [[-13.5 mm, 5 mm, feet], [13.5 mm, 5 mm, feet], [13.5 mm, -5 mm, feet], [-13.5 mm, -5 mm, feet]]
+  contact_holes = hole(skin.bottom, at: contact_points, d: 3.2 mm)
+  foot_seats = hole(skin.bottom, at: foot_points, d: 4.3 mm, depth: 1.2 mm)
+  // Way in for the two-core lead
+  lead_hole = hole(skin.right, at: [0, feet + 5.5 mm], d: 3.4 mm, depth: 2.5 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame contacts = place(skin.bottom, at: contact_points)
+  frame foot_places = place(foot_seats.floor, at: foot_points)
+  frame print_bed = place(skin.bottom, at: [0, 6 mm])
+}
