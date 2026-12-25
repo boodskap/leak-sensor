@@ -202,7 +202,7 @@ The puck keeps within 30 seconds of sending a day, which is The Things Network's
 ## Limits and cautions
 
 - **Do not rely on it alone.** It cannot stop the water, a radio message can get lost, and a leak that runs the other way misses it. Use more than one where damage would be costly.
-- **If nobody hears it,** it tries for about 8 minutes, and then again with its next usual report. It keeps beeping meanwhile.
+- **If nobody hears it,** it tries ten times in about 8 minutes, and then every 10 minutes until it gets through. It keeps beeping while it is wet. This uses more of the battery.
 - **Only on the floor.** It resists a puddle and splashes. It is not made to lie under water, or in the wet area of a bathroom.
 - **Water only.** Oil and very pure water conduct too little to be felt. Tap water and purifier water should be fine, but have not been tested.
 - **Metal and range.** A steel sink or a machine beside the puck weakens the radio. Try the place before you fix the cradle.
