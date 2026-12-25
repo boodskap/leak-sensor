@@ -3,6 +3,9 @@
 //
 // The contacts are looked at every second. No current flows through them while they are dry, and
 // less than a millionth of an ampere when they are wet, so they hardly corrode.
+//
+// The XIAO's D0 pin must be cut before the radio board is plugged on: that board has a 10 k resistor
+// from D0 to 3V3, against which water can do nothing. The self-test below finds an uncut pin.
 #include "sensor_node.h"
 
 #include "leak_logic.h"
@@ -12,11 +15,32 @@ constexpr uint8_t PIN_BUZZER_A = D6, PIN_BUZZER_B = D7;  // a piezo buzzer betwe
 constexpr uint16_t BUZZER_HZ = 4000;                     // where the PS1240 is loudest
 
 LeakReport leak(REMIND_MS);
+bool pinFault = false, sentFault = false, toldFault = false;
+uint32_t faultCheckedAt = 0;
 
 int32_t readContactMv() {
   int32_t sum = 0;
   for (int i = 0; i < 4; i++) sum += analogRead(PIN_CONTACT);
   return sum * 3000 / 4 / 4096;  // 3.0 V reference, 12 bits
+}
+
+// Finds out whether water could pull the pin down at all.
+void testPin() {
+  digitalWrite(PIN_CONTACT, LOW);
+  pinMode(PIN_CONTACT, OUTPUT);
+  delay(1);
+  nrf_gpio_cfg_default(g_ADigitalPinMap[PIN_CONTACT]);
+  delay(PIN_TEST_MS);
+  const bool fault = pinHeldUp(readContactMv());
+  // Fill the capacitor again, so that the next look does not take it for water.
+  digitalWrite(PIN_CONTACT, HIGH);
+  pinMode(PIN_CONTACT, OUTPUT);
+  delay(1);
+  nrf_gpio_cfg_default(g_ADigitalPinMap[PIN_CONTACT]);
+  delay(100);  // and let the contacts pull it down if they are wet
+  faultCheckedAt = millis();
+  if (fault != pinFault) LOG("%s\n", fault ? "D0 is held up: this puck can't feel water. Was the XIAO's D0 pin cut?" : "D0 is fine again");
+  pinFault = fault;
 }
 
 bool looksWet() { return isWet(leak.wet(), contactKohm(readContactMv()), setting(sensorlink::kThreshold)); }
@@ -68,17 +92,30 @@ void prepareSensor() {
 bool reportNow() {
   lookAtContacts();
   if (leak.beepDue(millis()) && setting(sensorlink::kBuzzer) && readBatteryMv() >= BATTERY_STOP_MV) beep(3);
-  return leak.due(millis());
+  // A puck that can't feel water says so every minute, also when the buzzer is switched off.
+  if (pinFault && millis() - faultCheckedAt >= 60000UL) {
+    testPin();
+    if (pinFault && readBatteryMv() >= BATTERY_STOP_MV) beep(10);
+  }
+  return leak.due(millis()) || pinFault != toldFault;
 }
 
 void measure(sensorlink::Report& report, float chipC) {
+  const bool hadFault = pinFault;
+  testPin();
+  if (pinFault && !hadFault) beep(10);
   lookAtContacts();
   leak.sending();
+  sentFault = pinFault;
   report.values.add(sensorlink::kLeak, leak.wet());
   report.values.add(sensorlink::kTemperature, lroundf(chipC * 10));
+  report.values.add(sensorlink::kSensorFault, pinFault);
 }
 
-void reported(bool delivered) { leak.sentResult(delivered, millis()); }
+void reported(bool delivered) {
+  leak.sentResult(delivered, millis());
+  if (delivered) toldFault = sentFault;
+}
 
 void setup() { beginNode(); }
 void loop() { runNode(); }

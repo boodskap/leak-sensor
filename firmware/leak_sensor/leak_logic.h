@@ -23,6 +23,12 @@ inline bool isWet(bool wasWet, int32_t kohm, int32_t limitKohm) {
   return kohm < (wasWet ? 2 * limitKohm : limitKohm);
 }
 
+// The self-test empties the 10 nF capacitor at the pin and looks again after 2 ms. Through 4.7 M it
+// has hardly begun to fill. If it is full, something else holds the pin up, most likely the radio
+// board's own 10 k resistor because the XIAO's D0 pin was not cut, and no water could be felt.
+constexpr uint32_t PIN_TEST_MS = 2;
+inline bool pinHeldUp(int32_t mvAfterTest) { return mvAfterTest > 1500; }
+
 // Remembers what is so and what the receiver has been told.
 class LeakReport {
  public:

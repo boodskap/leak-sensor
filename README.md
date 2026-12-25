@@ -87,20 +87,28 @@ Use a 0.4 mm nozzle, 0.2 mm layers and 4 walls. Print the tub with 30% infill an
 
 The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 
-![Wiring diagram with every part named](docs/images/wiring.png)
+> [!CAUTION]
+> **Cut the XIAO's D0 pin before you plug the two boards together.** The radio board has its own 10 kΩ resistor from D0 to 3V3, and a button from D0 to GND. If the pin is left whole, water cannot pull D0 low, and the puck **never reports a leak**.
+
+1. With the USB socket at the top, D0 is the first pin on the left. Cut it flush with its black strip, so that it cannot enter the radio board. If the strip is not soldered yet, pull that one pin out of it instead.
+2. Solder the battery lead to the BAT pads under the XIAO, and the contact wire to D0 on the XIAO itself.
+3. Plug the boards together. Before anything else is wired to D0, and with no battery and no USB, measure between D0 and 3V3. The meter must not show about 10 kΩ. If it does, the pin still touches.
+4. Wire the rest as shown here.
+
+![Wiring diagram with every part named, and the D0 pin marked to be cut](docs/images/wiring.png)
 
 | From | To |
 |---|---|
 | Battery +, through the plug | XIAO BAT+ pad |
 | Battery −, through the plug | XIAO BAT− pad |
 | 3V3 | D0, through 4.7 MΩ |
-| D0 | GND, through the 10 nF capacitor |
+| D0 on the XIAO, its pin cut | GND, through the 10 nF capacitor |
 | D0 | One screw of each pair, through 100 kΩ |
 | GND | The other screw of each pair |
 | D6 | One leg of the buzzer, through 470 Ω |
 | D7 | The other leg of the buzzer, through 470 Ω |
 
-The radio uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
+The radio uses D1 to D5 and D8 to D10, so leave those free.
 
 ## Loading the firmware
 
@@ -114,11 +122,11 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
    ```
 4. Open `firmware/leak_sensor`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly.
 
-The puck beeps once when it starts. The receiver needs the version from 25 December 2026 or later to warn of a leak without any setup.
+The puck beeps once when it starts. **Ten quick beeps mean that it cannot feel water,** most likely because the D0 pin was not cut. They come back every minute until it is put right, and the receiver shows "Sensor needs checking". This self-test runs at the start and before each usual report. It does not find a broken wire to the contacts, so the [wet test](#the-wet-test) is needed too. Load the newest program into the receiver as well, so that it knows both warnings.
 
 ## Assembly
 
-Test everything on the table first: a wet finger across a pair of screws should make it beep.
+Test everything on the table first: a drop of tap water across each pair of screws should make it beep.
 
 1. Put the four contact screws through the floor from below, with a little silicone under each head. Add a solder tag and a nut inside, and tighten gently.
 2. Glue the four feet into their seats. Let the silicone cure, and do the water test above.
@@ -129,13 +137,24 @@ Test everything on the table first: a wet finger across a pair of screws should 
 7. Stick the antenna flat along the long front wall, away from the battery.
 8. Glue the rubber plug's peg into its small seat beside the opening.
 9. Plug in the battery and close the lid with the four side screws. A thin line of silicone under the lid keeps splashes out.
+10. Do the wet test below.
+
+### The wet test
+
+**Do this with every puck you build, before you rely on it,** and again after each charge or repair:
+
+1. Set up the receiver, and check that the puck shows "no" for a leak.
+2. Lay a wet cloth or a spoonful of tap water under the left pair of screws only. The puck must beep, and the receiver must show the leak, within a few seconds.
+3. Dry it and wait until the receiver says that it is dry. Do the same with the front right pair.
+
+If either pair stays silent, do not use the puck. Check the D0 pin first, and then the wires to the screws.
 
 ## Using it
 
 1. Put the cradle where water would run first, such as beside the trap or a hose joint. Fix it with double-sided tape. Water runs in under its arches.
 2. Press the puck in until both sides click. The feet must stand on the floor itself.
 3. Set up the [LoRa Receiver](https://github.com/boodskap/lora-receiver) and open its web page. The puck has its own card there, where you can name it.
-4. Try it with a spoonful of water.
+4. Try it there with a spoonful of water, as in the [wet test](#the-wet-test).
 
 After a leak, dry the floor and the underside. It reports "dry" by itself.
 
@@ -150,6 +169,7 @@ The puck is 27 mm high. For a lower gap, such as under a washing machine, print 
 | Name | Meaning |
 |---|---|
 | `leak` | yes or no |
+| `sensor_fault` | yes when the self-test finds that the puck cannot feel water |
 | `temperature_c` | inside the puck |
 | `battery_mv`, `charging`, `battery_low` | its battery |
 
@@ -161,7 +181,7 @@ They can be changed on the receiver's web page, from a LoRaWAN gateway and over 
 |---|---|---|
 | `period_s` | 10800 | Seconds between the reports that say "still here". Leaks do not wait for them |
 | `threshold` | 1000 | Wet below this many kilohms. Lower it if a damp floor gives false alarms, raise it for very pure water |
-| `buzzer` | 1 | 0 for silent |
+| `buzzer` | 1 | 0 for no beeping at a leak. A failed self-test still beeps |
 
 For USB, open the Arduino IDE's Serial Monitor with line ending "New Line" and type `help`. Close it and the puck starts again with the new settings.
 
@@ -190,7 +210,7 @@ You need a LoRaWAN gateway in range and a network server, such as The Things Sta
    link lorawan
    ```
 2. Paste [`lorawan/payload_formatter.js`](lorawan/payload_formatter.js) into the network server, for uplinks and downlinks.
-3. Make the network server or Boodskap alert you when `leak` is true.
+3. Make the network server or Boodskap alert you when `leak` or `sensor_fault` is true.
 
 To change settings, send a downlink on port 1. The puck takes it after its next report, which can be three hours away.
 
@@ -198,7 +218,7 @@ To change settings, send a downlink on port 1. The puck takes it after its next 
 |---|---|---|
 | `{"period_minutes": 360}` | `00 01 C0 D1 02` | Minutes between the usual reports, 1 to 720 |
 | `{"threshold": 500}` | `00 07 E8 07` | Wet below 500 kΩ |
-| `{"buzzer": 0}` | `00 08 00` | No beeping |
+| `{"buzzer": 0}` | `00 08 00` | No beeping at a leak |
 | `{"link": "receiver"}` | `02` | Go back to the home receiver |
 
 The puck keeps within 30 seconds of sending a day, which is The Things Network's fair use limit. Alarms may pass it: up to six at a time, and then one an hour.
