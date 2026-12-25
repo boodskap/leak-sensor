@@ -30,7 +30,7 @@ There is no solar panel. A cupboard under a sink is far too dark for one: a smal
 
 ## Contents
 
-[Parts and cost](#parts-and-cost) · [Printing](#printing) · [Circuit board](#circuit-board) · [Wiring by hand](#wiring-by-hand) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Using it](#using-it) · [Battery life](#battery-life) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions)
+[Parts and cost](#parts-and-cost) · [Printing](#printing) · [Circuit board](#circuit-board) · [Wiring by hand](#wiring-by-hand) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Using it](#using-it) · [Battery life](#battery-life) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions) · [Packaging](#packaging)
 
 ## How it fits together
 
@@ -263,6 +263,12 @@ The puck keeps within 30 seconds of sending a day, which is The Things Network's
 - **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules. Selling these units would need equipment type approval.
 
+## Packaging
+
+![The open box from above, with the leak sensor and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 175 x 150 x 85 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 This is a proof of concept. The next step for a company is one board with its own certified radio module in place of the two bought ones, tested for water, drops and battery life, with the approvals for its country.
@@ -276,6 +282,7 @@ This is a proof of concept. The next step for a company is one board with its ow
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the parametric source. [`pcb`](hardware/pcb) is the circuit board |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
