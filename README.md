@@ -34,13 +34,17 @@ There is no solar panel. A cupboard under a sink is far too dark for one: a smal
 
 ## How it fits together
 
-![The puck lifted out of its cradle, with its lid off](docs/images/inside.png)
+![Cutaway of the leak puck in its cradle on a wet floor](docs/images/cutaway.png)
 
-The battery is on the left, the controller and radio on the right with the buzzer behind it. The case is one watertight tub up to the USB opening, whose lower edge is about 11 mm above the floor.
+The case is one watertight tub up to the USB opening, whose lower edge is about 11 mm above the floor. The whole puck lifts out of the blue cradle to be charged.
+
+![Exploded view of the leak puck with every part named](docs/images/exploded.png)
+
+From below, you can see the two pairs of contact screws and the four feet:
 
 ![The underside, with two pairs of contact screws and the feet](docs/images/underside.png)
 
-The pictures are drawn from the 3D model. Bought parts are simplified, and wires are left out.
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and the antenna and wires are left out.
 
 ## Parts and cost
 

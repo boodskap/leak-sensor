@@ -1,0 +1,179 @@
+{
+ "model": "model.json",
+ "out": "../../docs/images",
+ "hide": [
+  "lead_*"
+ ],
+ "looks": {
+  "cradle": "blue",
+  "battery": "lipo",
+  "radio": "xiao_radio",
+  "feet": "rubber",
+  "contacts": "steel",
+  "side_screws": "steel",
+  "back_side_screws": "steel",
+  "buzzer": "black",
+  "usb_plug": "teal"
+ },
+ "cutaway": {
+  "cut": [
+   "cradle",
+   "tub",
+   "lid"
+  ],
+  "view": [
+   0.12,
+   -1,
+   0.36
+  ],
+  "scene": [
+   {
+    "name": "floor",
+    "box": [
+     150,
+     90,
+     6
+    ],
+    "at": [
+     -5,
+     -2,
+     -3
+    ],
+    "look": "floor"
+   },
+   {
+    "name": "water",
+    "cylinder": [
+     30,
+     1.4
+    ],
+    "at": [
+     -44,
+     -10,
+     0.7
+    ],
+    "look": "water"
+   }
+  ],
+  "labels": {
+   "lid": [
+    "Lid",
+    "held by four screws"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the alarm"
+   ],
+   "battery": [
+    "LiPo battery",
+    "charges by USB-C"
+   ],
+   "contacts": [
+    "Steel contacts",
+    "feel the water"
+   ],
+   "cradle": [
+    "Cradle",
+    "stays on the floor",
+    "l"
+   ],
+   "usb_plug": [
+    "USB plug",
+    "opens for the charging cable",
+    "r"
+   ],
+   "water": [
+    "Water",
+    "touches the contacts"
+   ],
+   "tub": [
+    "Tub",
+    "one printed piece",
+    "r"
+   ]
+  },
+  "plane": {
+   "axis": "y",
+   "at": -15.3,
+   "remove": "-"
+  },
+  "hide": [
+   "side_screws"
+  ]
+ },
+ "exploded": {
+  "rows": [
+   "lid",
+   [
+    "side_screws",
+    "back_side_screws"
+   ],
+   [
+    "radio",
+    "battery",
+    "buzzer"
+   ],
+   [
+    "tub",
+    "usb_plug"
+   ],
+   "contacts",
+   "feet",
+   "cradle"
+  ],
+  "labels": {
+   "lid": [
+    "Lid",
+    "printed"
+   ],
+   "side_screws": [
+    "Lid screws",
+    "four, M2.5 × 8 mm"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "nRF52840, Wio-SX1262"
+   ],
+   "battery": [
+    "LiPo battery",
+    "1000 mAh, protected"
+   ],
+   "buzzer": [
+    "Buzzer",
+    "piezo, PS1240"
+   ],
+   "tub": [
+    "Tub",
+    "printed"
+   ],
+   "usb_plug": [
+    "USB plug",
+    "printed in TPU"
+   ],
+   "contacts": [
+    "Contacts",
+    "four stainless M3 × 8 mm"
+   ],
+   "feet": [
+    "Feet",
+    "four, printed in TPU"
+   ],
+   "cradle": [
+    "Cradle",
+    "printed"
+   ]
+  },
+  "shift": {
+   "usb_plug": [
+    14,
+    0,
+    0
+   ],
+   "buzzer": [
+    0,
+    14,
+    0
+   ]
+  }
+ }
+}
