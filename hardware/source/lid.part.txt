@@ -11,22 +11,21 @@ part "Lid" {
   // Flat plate, printed with its top on the bed
   sketch plan on xy(low) { outline = rect(tub.length, tub.width, corner: 5 mm) }
   plate = extrude(plan, thick)
-  // Lip that drops inside the tub on three sides. The fourth is left open for the USB socket
+  // Lip that drops inside the tub all round
   sketch lip_plan on plate.bottom {
     outer = rect(tub.length - 4.5 mm, tub.width - 4.5 mm, corner: 2.75 mm)
     inner = rect(tub.length - 6.9 mm, tub.width - 6.9 mm, corner: 1.55 mm)
-    open_end = rect(4 mm, 26 mm, center: [tub.in_x, 0])
-    ring = outer - inner - open_end
+    ring = outer - inner
   }
   lip = extrude(lip_plan, 2 mm)
   // Blocks that the side screws bite into
   let block_y = tub.in_y - 0.25 mm - 3 mm
-  sketch block_plan on plate.bottom { blocks = repeat(rect(6 mm, 6 mm), at: [[-26.5 mm, block_y], [26.5 mm, block_y], [26.5 mm, -block_y], [-26.5 mm, -block_y]]) }
+  sketch block_plan on plate.bottom { blocks = repeat(rect(6 mm, 6 mm), at: [[-24 mm, block_y], [24 mm, block_y], [24 mm, -block_y], [-24 mm, -block_y]]) }
   blocks = extrude(block_plan, 6 mm)
-  frame f1 = place(origin: [-26.5 mm, -tub.in_y, tub.screw_z], z: [0, -1, 0])
-  frame f2 = place(origin: [26.5 mm, -tub.in_y, tub.screw_z], z: [0, -1, 0])
-  frame b1 = place(origin: [-26.5 mm, tub.in_y, tub.screw_z], z: [0, 1, 0])
-  frame b2 = place(origin: [26.5 mm, tub.in_y, tub.screw_z], z: [0, 1, 0])
+  frame f1 = place(origin: [-24 mm, -tub.in_y, tub.screw_z], z: [0, -1, 0])
+  frame f2 = place(origin: [24 mm, -tub.in_y, tub.screw_z], z: [0, -1, 0])
+  frame b1 = place(origin: [-24 mm, tub.in_y, tub.screw_z], z: [0, 1, 0])
+  frame b2 = place(origin: [24 mm, tub.in_y, tub.screw_z], z: [0, 1, 0])
   pilot_f1 = hole(f1, at: [0, 0], d: 2.1 mm, depth: 7 mm)
   pilot_f2 = hole(f2, at: [0, 0], d: 2.1 mm, depth: 7 mm)
   pilot_b1 = hole(b1, at: [0, 0], d: 2.1 mm, depth: 7 mm)

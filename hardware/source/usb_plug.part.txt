@@ -5,21 +5,21 @@ part "USB plug" {
   color "#2f8f83"
   made by print(walls: 4, infill: 100)
   or made by print(process: "SLS"), material "TPU"
-  // Flange that covers the opening, a tab to pull at, and a thin neck that works as a hinge
+  // Flange that covers the opening, a tab above it to pull at, and a thin neck that works as a hinge
   sketch flange_plan on yz(tub.length / 2) {
-    flange = rect(15 mm, 11.6 mm, center: [0, tub.usb_z], corner: 3 mm)
-    tab = rect(6 mm, 5 mm, center: [-9 mm, tub.usb_z], corner: 1.5 mm)
-    neck = slot(from: [0, tub.usb_z], to: [12.5 mm, tub.usb_z], width: 5 mm)
+    flange = rect(14.4 mm, 11.2 mm, center: [tub.usb_y, tub.usb_z], corner: 3 mm)
+    tab = rect(6 mm, 6 mm, center: [tub.usb_y, tub.usb_z + 7 mm], corner: 1.5 mm)
+    neck = slot(from: [tub.usb_y, tub.usb_z], to: [tub.usb_y - 12.5 mm, tub.usb_z], width: 5 mm)
     outline = flange + tab + neck
   }
   flange = extrude(flange_plan, 1.2 mm)
   // Peg that is glued into the tub, so the plug stays with the puck
-  sketch peg_plan on flange.left { peg = circle(d: 3 mm, center: [-12.5 mm, tub.usb_z]) }
+  sketch peg_plan on flange.left { peg = circle(d: 3 mm, center: [12.5 mm - tub.usb_y, tub.usb_z]) }
   peg = extrude(peg_plan, 1.1 mm)
   // Body that grips the opening
-  sketch body_plan on flange.left { body = rect(12.5 mm, 8.9 mm, center: [0, tub.usb_z], corner: 2 mm) }
+  sketch body_plan on flange.left { body = rect(12.5 mm, 8.9 mm, center: [-tub.usb_y, tub.usb_z], corner: 2 mm) }
   body = extrude(body_plan, 2 mm)
   lead_in = chamfer(edges(body.end, body.sides), 0.5 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame print_bed = place(flange.right, at: [0, tub.usb_z])
+  frame print_bed = place(flange.right, at: [tub.usb_y, tub.usb_z])
 }

@@ -5,7 +5,7 @@ A small battery puck that lies on the floor under a sink, a washing machine or a
 ![The leak puck in its cradle, beside the optional probe on a lead](docs/images/puck.png)
 
 > [!IMPORTANT]
-> This is a first prototype. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
+> This is a first prototype. The program compiles and its logic is tested on a computer, but nothing has been printed, no circuit board has been made, and nothing has run on real boards yet. Have someone qualified check the design and the wiring before you use it.
 
 ## What it does
 
@@ -14,7 +14,7 @@ A small battery puck that lies on the floor under a sink, a washing machine or a
 - **Beeps by itself.** It is heard near the puck even when the receiver or the internet is down. The beep can be turned off.
 - **Runs about a year on a charge.** That is [worked out, not measured](#battery-life).
 - **Snaps out to charge.** Lift it out of its cradle, open the rubber plug and use any USB-C cable and charger.
-- **Small.** 73 × 42 × 27 mm, or 100 × 47 mm on the floor with the cradle.
+- **Small.** 69 × 49 × 27 mm, or 96 × 54 mm on the floor with the cradle.
 - **Home receiver or LoRaWAN.** Each puck can use either, and you can switch it later without opening it. Both can pass the readings on to [Boodskap](https://boodskap.io), an IoT platform.
 
 ```mermaid
@@ -30,13 +30,13 @@ There is no solar panel. A cupboard under a sink is far too dark for one: a smal
 
 ## Contents
 
-[Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Using it](#using-it) · [Battery life](#battery-life) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions)
+[Parts and cost](#parts-and-cost) · [Printing](#printing) · [Circuit board](#circuit-board) · [Wiring by hand](#wiring-by-hand) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Using it](#using-it) · [Battery life](#battery-life) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions)
 
 ## How it fits together
 
 ![Cutaway of the leak puck in its cradle on a wet floor](docs/images/cutaway.png)
 
-The case is one watertight tub up to the USB opening, whose lower edge is about 11 mm above the floor. The whole puck lifts out of the blue cradle to be charged.
+The case is one watertight tub up to the USB opening, whose lower edge is about 10 mm above the floor. The whole puck lifts out of the blue cradle to be charged.
 
 ![Exploded view of the leak puck with every part named](docs/images/exploded.png)
 
@@ -44,22 +44,23 @@ From below, you can see the two pairs of contact screws and the four feet:
 
 ![The underside, with two pairs of contact screws and the feet](docs/images/underside.png)
 
-The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and the antenna and wires are left out.
+The pictures are drawn from the 3D model. The boards are simplified, and the antenna and wires are left out.
 
 ## Parts and cost
 
-One puck costs about **₹1,900** in parts, plus about ₹250 for the case and assembly materials, before delivery. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors. Prices were seen in December 2026, and those marked "est." are estimates.
+One puck costs about **₹2,000** in parts, plus about ₹250 for the case and assembly materials, before delivery. The bare circuit board comes on top: its price depends on the maker and on how many you order. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors. Prices were seen in December 2026, and those marked "est." are estimates.
 
 | Part | Qty | About ₹ |
 |---|---|---|
-| **Electronics** | | **1,900** |
+| **Electronics** | | **2,000** |
 | Seeed XIAO nRF52840 with Wio-SX1262 kit, antenna included ([Robocraze](https://robocraze.com/products/seeed-studio-xiao-nrf52840-module-wio-sx1262-kit-for-meshtastic)) | 1 | 1,519 |
 | LiPo cell 103035, 3.7 V 1000 mAh, with protection board | 1 | 250 (est.) |
 | Passive piezo buzzer TDK PS1240, 12.2 mm ([DigiKey India](https://www.digikey.in/en/products/detail/tdk-corporation/PS1240P02BT/935930)) | 1 | 53 |
-| JST plug and socket with wires, 2-pin ([Probots](https://probots.co.in/jst-sm-2-pin-connector-pair-15cm-wire.html)) | 1 | 39 |
-| Resistors: 4.7 MΩ, 100 kΩ, 470 Ω (2). Capacitor: 10 nF ceramic | 1 set | 20 (est.) |
+| [Circuit board](#circuit-board), bare | 1 | ask the maker |
+| Small parts for it: [parts list](hardware/pcb/fabrication/leak_puck_parts_list.csv) | 1 set | 100 (est.) |
+| Plugs with wires: JST PH 2-pin (battery), XH 3-pin (water), XH 2-pin (buzzer). Two 1×7 pin rows | 1 set | 80 (est.) |
 | **Case and assembly** | | **250 (est.)** |
-| PETG filament, about 35 g, and TPU filament, about 3 g | | 50 |
+| PETG filament, about 37 g, and TPU filament, about 3 g | | 50 |
 | Stainless M3 × 8 mm pan head screws (4), with nuts and solder tags | | 40 |
 | M2.5 × 8 mm pan head screws (4) | | 10 |
 | Neutral-cure silicone, foam tape, thin wire, heat-shrink | | 150 |
@@ -83,12 +84,39 @@ Use a 0.4 mm nozzle, 0.2 mm layers and 4 walls. Print the tub with 30% infill an
 
 **Test the tub before you build into it:** seal the screws, let the silicone cure, stand the tub in 8 mm of water for an hour, and check that it stays dry inside.
 
-## Wiring
+## Circuit board
 
-The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board is 30 × 37 mm and replaces all the hand wiring. The two radio boards are the same bought ones, now side by side, and the program does not change. It also protects the XIAO against a reversed battery.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it. Measure your radio kit first too: the height of its sockets (8.5 mm) is assumed.
+
+Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, [the schematic](hardware/pcb/fabrication/leak_puck_schematic.pdf), [an assembly drawing](hardware/pcb/fabrication/leak_puck_assembly_drawing.pdf), [the files for the board maker](hardware/pcb/fabrication/leak_puck_gerbers.zip), and the parts and placement lists. Order it with 2 layers, 1.6 mm thick, with a lead-free finish. The shop part numbers are left empty: choose them, and check each part's direction in the maker's preview.
+
+| Socket | What goes in |
+|---|---|
+| `BATTERY`, PH 2-pin | The cell. Plus and minus are printed beside it, and sellers do not agree on the order, so check with a meter |
+| `WATER`, XH 3-pin | The contact screws, on the outer two pins: one screw of each pair to one pin, the other screw of each pair to the other. The middle stays empty |
+| `BUZZER`, XH 2-pin | The buzzer, either way round |
+
+**Put it together in this order:**
+
+1. Solder the small parts, or have the maker do it, and then the three sockets. Clean off the flux around R2, R3 and C3 well: a film of it can look like water.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. **Do not cut the D0 pin here.** Put the XIAO on, with its USB socket at the edge marked USB and the two wires through the two inner holes. Check that the wires touch nothing else, solder the 14 pins and the wires, and cut them to 2 mm or less.
+3. Solder the two pin rows for the LoRa board, and plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Never plug it straight onto the XIAO here. Fit the antenna.
+4. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Power it from USB first, without the battery, and load the program. Then take the USB cable off, check the battery's plus and minus with a meter, and plug it in.
+
+## Wiring by hand
+
+This is for trying the program on the table before you have a board. **The case is made for the circuit board.** By our estimate, the two radio boards plugged onto each other are too tall for its USB opening. The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 
 > [!CAUTION]
-> **Cut the XIAO's D0 pin before you plug the two boards together.** The radio board has its own 10 kΩ resistor from D0 to 3V3, and a button from D0 to GND. If the pin is left whole, water cannot pull D0 low, and the puck **never reports a leak**.
+> **Without our circuit board, cut the XIAO's D0 pin before you plug the two radio boards together.** The radio board has its own 10 kΩ resistor from D0 to 3V3, and a button from D0 to GND. If the pin is left whole, water cannot pull D0 low, and the puck **never reports a leak**.
 
 1. With the USB socket at the top, D0 is the first pin on the left. Cut it flush with its black strip, so that it cannot enter the radio board. If the strip is not soldered yet, pull that one pin out of it instead.
 2. Solder the battery lead to the BAT pads under the XIAO, and the contact wire to D0 on the XIAO itself.
@@ -122,7 +150,7 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
    ```
 4. Open `firmware/leak_sensor`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly.
 
-The puck beeps once when it starts. **Ten quick beeps mean that it cannot feel water,** most likely because the D0 pin was not cut. They come back every minute until it is put right, and the receiver shows "Sensor needs checking". This self-test runs at the start and before each usual report. It does not find a broken wire to the contacts, so the [wet test](#the-wet-test) is needed too. Load the newest program into the receiver as well, so that it knows both warnings.
+The puck beeps once when it starts. **Ten quick beeps mean that it cannot feel water,** most likely because the D0 pin was not cut in a unit wired by hand, or because something on the circuit board touches D0. They come back every minute until it is put right, and the receiver shows "Sensor needs checking". This self-test runs at the start and before each usual report. It does not find a broken wire to the contacts, so the [wet test](#the-wet-test) is needed too. Load the newest program into the receiver as well, so that it knows both warnings.
 
 ## Assembly
 
@@ -131,12 +159,12 @@ Test everything on the table first: a drop of tap water across each pair of scre
 1. Put the four contact screws through the floor from below, with a little silicone under each head. Add a solder tag and a nut inside, and tighten gently.
 2. Glue the four feet into their seats. Let the silicone cure, and do the water test above.
 3. Bond the buzzer into its round seat with a ring of silicone, its opening on the sound hole.
-4. Solder the wires to the tags. Cover the screw ends with heat-shrink or silicone, so that nothing can touch the battery.
-5. Stick the battery flat between the two fences with foam tape. Never press, bend or pierce it.
-6. Stick the radio stack beside it with foam tape, USB-C socket in the opening. Try a cable before you fix it.
-7. Stick the antenna flat along the long front wall, away from the battery.
-8. Glue the rubber plug's peg into its small seat beside the opening.
-9. Plug in the battery and close the lid with the four side screws. A thin line of silicone under the lid keeps splashes out.
+4. Solder the wires of the water plug to the tags. Cover the screw ends with heat-shrink or silicone, so that nothing can touch the battery.
+5. Glue the rubber plug's peg into its small seat beside the USB opening.
+6. Finish all soldering. Then lay the board on 2.5 mm of foam tape that does not conduct, USB socket at the opening and its other edge against the thick fence, which takes the push of the cable. Try a cable before you press it down.
+7. Stick the battery flat in its corner with foam tape. Never press, bend or pierce it.
+8. Stick the antenna flat under the lid, as far from the battery and the board as its cable allows.
+9. Plug in the water contacts and the buzzer, and the battery last. Close the lid with the four side screws. A thin line of silicone under the lid keeps splashes out.
 10. Do the wet test below.
 
 ### The wet test
@@ -144,10 +172,10 @@ Test everything on the table first: a drop of tap water across each pair of scre
 **Do this with every puck you build, before you rely on it,** and again after each charge or repair:
 
 1. Set up the receiver, and check that the puck shows "no" for a leak.
-2. Lay a wet cloth or a spoonful of tap water under the left pair of screws only. The puck must beep, and the receiver must show the leak, within a few seconds.
+2. Lay a wet cloth or a spoonful of tap water under the back left pair of screws only. The puck must beep, and the receiver must show the leak, within a few seconds.
 3. Dry it and wait until the receiver says that it is dry. Do the same with the front right pair.
 
-If either pair stays silent, do not use the puck. Check the D0 pin first, and then the wires to the screws.
+If either pair stays silent, do not use the puck. Check the water plug and the wires to the screws, and then the D0 pin.
 
 ## Using it
 
@@ -235,16 +263,20 @@ The puck keeps within 30 seconds of sending a day, which is The Things Network's
 - **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules. Selling these units would need equipment type approval.
 
+## To make this a product
+
+This is a proof of concept. The next step for a company is one board with its own certified radio module in place of the two bought ones, tested for water, drops and battery life, with the approvals for its country.
+
 ## In this repository
 
 | Folder | What is in it |
 |---|---|
 | [`firmware/leak_sensor`](firmware/leak_sensor) | The program. `leak_sensor.ino` and `leak_logic.h` are about leaks. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the parametric source |
+| [`hardware`](hardware) | STL, 3MF and STEP files, and the parametric source. [`pcb`](hardware/pcb) is the circuit board |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
 ## License
 
-[MIT](LICENSE). The program uses [RadioLib](https://github.com/jgromes/RadioLib), which has the MIT license too.
+[MIT](LICENSE). The circuit board's 3D file contains models from [KiCad's library](https://gitlab.com/kicad/libraries/kicad-packages3D) (CC BY-SA 4.0, with an exception for designs). The program uses [RadioLib](https://github.com/jgromes/RadioLib), which has the MIT license too.

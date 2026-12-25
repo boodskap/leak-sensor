@@ -1,0 +1,19 @@
+partdown 3
+part "XIAO nRF52840" {
+  bought
+  designation "Seeed XIAO nRF52840 of the kit, on its pins"
+  mass 4 g
+  color "#22262b"
+  // rough: outline from Seeed's own board file, heights estimated
+  sketch pin_plan on xy { rows = rect(17.6 mm, 2.5 mm, center: [0, 7.6 mm]) + rect(17.6 mm, 2.5 mm, center: [0, -7.6 mm]) }
+  pins = extrude(pin_plan, 2.6 mm)
+  sketch plan on xy(2.5 mm) { outline = rect(21 mm, 17.8 mm, corner: 2 mm) }
+  body = extrude(plan, 1.2 mm)
+  sketch top_plan on body.top {
+    usb = rect(7.3 mm, 9 mm, center: [8.15 mm, 0])
+    can = rect(9.5 mm, 12 mm, center: [-1.5 mm, 0])
+  }
+  usb = extrude(top_plan.usb, 3.2 mm)
+  can = extrude(top_plan.can, 1.6 mm)
+  frame foot = place(pins.bottom, at: [0, 0])
+}

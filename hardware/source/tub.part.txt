@@ -5,8 +5,8 @@ part "Tub" {
   made by print(walls: 4, infill: 30)
   or made by print(walls: 4, infill: 30), material "ASA"
 
-  param length = 73 mm in 73..100 mm "Body length"
-  param width = 42 mm in 42..70 mm "Body width"
+  param length = 69 mm in 69..100 mm "Body length"
+  param width = 49 mm in 49..70 mm "Body width"
   param feet = 3.5 mm in 3..6 mm "Height of the feet"
   param room = 19.8 mm in 19.8..40 mm "Height inside"
   let wall = 2 mm
@@ -23,52 +23,57 @@ part "Tub" {
   // Softened foot edge, which also helps the first layer
   foot_edge = chamfer(edges(skin.bottom, skin.sides), 0.8 mm)
   // Room for the electronics
-  sketch room_plan on skin.top { outline = rect(length - 2 * wall, width - 2 * wall, corner: 3 mm) }
+  sketch room_plan on skin.top { outline = rect(length - 2 * wall, width - 2 * wall, corner: 2 mm) }
   room_cut = cut(room_plan, depth: room)
 
-  // Low fences that keep the battery away from the contact screws and the radio's pins
+  // Low fences that keep the battery away from the contact screws and the circuit board.
+  // The thick one also stops the board when a USB cable is pushed in
   sketch fence_plan on xy(floor_top) {
-    a = rect(1.2 mm, 26 mm, center: [-26 mm, 0])
-    b = rect(1.2 mm, 22 mm, center: [11 mm, 0])
+    a = rect(2.4 mm, 29.1 mm, center: [0.3 mm, 0.55 mm])
+    b = rect(28 mm, 1.2 mm, center: [-14 mm, 14.5 mm])
+    ring = a + b
   }
   fences = extrude(fence_plan, 6 mm)
 
-  // Holes for the stainless contact screws, a pair at the left end and a pair at the front right
-  let contact_points = [[-31 mm, 4.5 mm, feet], [-31 mm, -4.5 mm, feet], [16 mm, -15.3 mm, feet], [25 mm, -15.3 mm, feet]]
+  // Holes for the stainless contact screws, a pair at the back left and a pair at the front right
+  let contact_points = [[-13 mm, 18.8 mm, feet], [-4 mm, 18.8 mm, feet], [12 mm, -18.8 mm, feet], [21 mm, -18.8 mm, feet]]
   contact_holes = hole(skin.bottom, at: contact_points, d: 3.2 mm)
   // Seats that the four feet are glued into
-  let foot_points = [[-31.5 mm, 16 mm, feet], [31.5 mm, 16 mm, feet], [31.5 mm, -16 mm, feet], [-31.5 mm, -16 mm, feet]]
+  let foot_points = [[-29 mm, 19 mm, feet], [29 mm, 19 mm, feet], [29 mm, -19 mm, feet], [-29 mm, -19 mm, feet]]
   foot_seats = hole(skin.bottom, at: foot_points, d: 4.3 mm, depth: 1.2 mm)
 
   // Screws into the lid, far above any water on the floor
-  front_screws = hole(skin.front, at: [[-26.5 mm, screw_z], [26.5 mm, screw_z]], d: 2.8 mm, depth: wall + 0.5 mm)
-  back_screws = hole(skin.back, at: [[-26.5 mm, screw_z], [26.5 mm, screw_z]], d: 2.8 mm, depth: wall + 0.5 mm)
+  front_screws = hole(skin.front, at: [[-24 mm, screw_z], [24 mm, screw_z]], d: 2.8 mm, depth: wall + 0.5 mm)
+  back_screws = hole(skin.back, at: [[-24 mm, screw_z], [24 mm, screw_z]], d: 2.8 mm, depth: wall + 0.5 mm)
 
   // Opening for a USB-C plug, closed by the rubber plug
-  param usb_z = 15.4 mm in 12..20 mm "USB opening, height above the floor"
-  sketch usb_plan on skin.right { opening = rect(12.6 mm, 9 mm, center: [0, usb_z], corner: 2 mm) }
+  param usb_z = 14.9 mm in 12..20 mm "USB opening, height above the floor"
+  let usb_y = 12.6 mm
+  sketch usb_plan on skin.right { opening = rect(12.6 mm, 9 mm, center: [usb_y, usb_z], corner: 2 mm) }
   usb_opening = cut(usb_plan, depth: wall + 0.5 mm)
 
   // Shallow seat for the buzzer inside the back wall, and its sound hole
-  sketch buzzer_plan on xz(-in_y) { seat = circle(d: 12.8 mm, center: [17 mm, 13.2 mm]) }
+  sketch buzzer_plan on xz(-in_y) { seat = circle(d: 12.8 mm, center: [-23.5 mm, 12.6 mm]) }
   buzzer_seat = cut(buzzer_plan, depth: 0.8 mm)
-  sound_hole = hole(skin.back, at: [17 mm, width / 2, 13.2 mm], d: 2.5 mm, depth: wall + 0.5 mm)
+  sound_hole = hole(skin.back, at: [-23.5 mm, width / 2, 12.6 mm], d: 2.5 mm, depth: wall + 0.5 mm)
   // Dimples that the cradle's two fingers click into
-  sketch dimple_front on xz(width / 2) { dimple = rect(13 mm, 3.6 mm, center: [-4 mm, 12.8 mm]) }
+  let finger_x = 6 mm
+  sketch dimple_front on xz(width / 2) { dimple = rect(13 mm, 3.6 mm, center: [finger_x, 12.8 mm]) }
   front_dimple = cut(dimple_front, depth: 0.8 mm)
   back_dimple = mirror(front_dimple, across: xz)
   // Blind seat for the peg that keeps the USB plug from getting lost
-  leash_seat = hole(skin.right, at: [12.5 mm, usb_z], d: 3.2 mm, depth: 1.3 mm)
+  leash_seat = hole(skin.right, at: [usb_y - 12.5 mm, usb_z], d: 3.2 mm, depth: 1.3 mm)
   // Marks where to drill for the optional lead. Closed until then
-  lead_mark = hole(skin.back, at: [-20 mm, width / 2, 17 mm], d: 3.4 mm, depth: 1.4 mm)
+  lead_mark = hole(skin.back, at: [-8.5 mm, width / 2, 17 mm], d: 3.4 mm, depth: 1.4 mm)
 
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame contacts = place(skin.bottom, at: contact_points)
   frame screw_places = axis(front_screws, at: skin.front)
   frame screw_places_back = axis(back_screws, at: skin.back)
   frame foot_places = place(foot_seats.floor, at: foot_points)
-  frame battery_at = place(origin: [-7.5 mm, 0, floor_top + 0.2 mm], z: [0, 0, 1])
-  frame radio_at = place(origin: [23.5 mm, 0, floor_top + 1 mm], z: [0, 0, 1])
-  frame buzzer_at = place(origin: [17 mm, in_y + 0.8 mm, 13.2 mm], z: [0, -1, 0])
+  frame battery_at = place(origin: [-16.5 mm, -4 mm, floor_top + 0.2 mm], z: [0, 0, 1])
+  // The board lies on 2.5 mm of foam tape
+  frame board_at = place(origin: [0, 0, floor_top + 2.5 mm], z: [0, 0, 1])
+  frame buzzer_at = place(origin: [-23.5 mm, in_y + 0.8 mm, 12.6 mm], z: [0, -1, 0])
   frame print_bed = place(skin.bottom, at: [0, 8 mm])
 }

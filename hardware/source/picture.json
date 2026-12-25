@@ -7,13 +7,15 @@
  "looks": {
   "cradle": "blue",
   "battery": "lipo",
-  "radio": "xiao_radio",
   "feet": "rubber",
   "contacts": "steel",
   "side_screws": "steel",
   "back_side_screws": "steel",
   "buzzer": "black",
-  "usb_plug": "teal"
+  "usb_plug": "teal",
+  "board": "pcb",
+  "xiao": "pcb_black",
+  "lora": "grey"
  },
  "cutaway": {
   "cut": [
@@ -22,8 +24,8 @@
    "lid"
   ],
   "view": [
-   0.12,
-   -1,
+   -0.12,
+   1,
    0.36
   ],
   "scene": [
@@ -31,12 +33,12 @@
     "name": "floor",
     "box": [
      150,
-     90,
+     96,
      6
     ],
     "at": [
-     -5,
-     -2,
+     4,
+     2,
      -3
     ],
     "look": "floor"
@@ -48,8 +50,8 @@
      1.4
     ],
     "at": [
-     -44,
-     -10,
+     -34,
+     22,
      0.7
     ],
     "look": "water"
@@ -58,47 +60,55 @@
   "labels": {
    "lid": [
     "Lid",
-    "held by four screws"
-   ],
-   "radio": [
-    "XIAO + LoRa radio",
-    "sends the alarm"
+    "held by four screws",
+    "r"
    ],
    "battery": [
     "LiPo battery",
     "charges by USB-C"
    ],
+   "buzzer": [
+    "Buzzer",
+    "beeps by itself"
+   ],
+   "xiao": [
+    "XIAO nRF52840",
+    "watches the contacts",
+    "l"
+   ],
+   "lora": [
+    "LoRa radio",
+    "sends the alarm"
+   ],
+   "board": [
+    "Circuit board",
+    "joins it all"
+   ],
    "contacts": [
     "Steel contacts",
-    "feel the water"
+    "feel the water",
+    "l"
    ],
    "cradle": [
     "Cradle",
-    "stays on the floor",
-    "l"
+    "stays on the floor"
    ],
    "usb_plug": [
     "USB plug",
-    "opens for the charging cable",
-    "r"
+    "opens for the charging cable"
    ],
    "water": [
     "Water",
     "touches the contacts"
-   ],
-   "tub": [
-    "Tub",
-    "one printed piece",
-    "r"
    ]
   },
   "plane": {
    "axis": "y",
-   "at": -15.3,
-   "remove": "-"
+   "at": 18.8,
+   "remove": "+"
   },
   "hide": [
-   "side_screws"
+   "back_side_screws"
   ]
  },
  "exploded": {
@@ -109,7 +119,11 @@
     "back_side_screws"
    ],
    [
-    "radio",
+    "xiao",
+    "lora"
+   ],
+   [
+    "board",
     "battery",
     "buzzer"
    ],
@@ -130,10 +144,6 @@
     "Lid screws",
     "four, M2.5 × 8 mm"
    ],
-   "radio": [
-    "XIAO + LoRa radio",
-    "nRF52840, Wio-SX1262"
-   ],
    "battery": [
     "LiPo battery",
     "1000 mAh, protected"
@@ -144,7 +154,8 @@
    ],
    "tub": [
     "Tub",
-    "printed"
+    "printed",
+    "l"
    ],
    "usb_plug": [
     "USB plug",
@@ -161,6 +172,20 @@
    "cradle": [
     "Cradle",
     "printed"
+   ],
+   "xiao": [
+    "XIAO nRF52840",
+    "from the Seeed kit"
+   ],
+   "lora": [
+    "LoRa radio",
+    "Wio-SX1262, same kit",
+    "l"
+   ],
+   "board": [
+    "Circuit board",
+    "30 × 37 mm",
+    "r"
    ]
   },
   "shift": {
@@ -169,9 +194,19 @@
     0,
     0
    ],
-   "buzzer": [
+   "battery": [
+    -6,
     0,
-    14,
+    0
+   ],
+   "xiao": [
+    4,
+    8,
+    0
+   ],
+   "lora": [
+    -4,
+    -4,
     0
    ]
   }

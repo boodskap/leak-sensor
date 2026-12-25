@@ -1,0 +1,15 @@
+partdown 3
+part "LoRa radio" {
+  bought
+  designation "Wio-SX1262 of the kit, face down on two pin rows, with antenna"
+  mass 5 g
+  color "#22262b"
+  // rough: outline from Seeed's own board file, heights estimated
+  sketch pin_plan on xy { rows = rect(17.7 mm, 2.5 mm, center: [0, 7.6 mm]) + rect(17.7 mm, 2.5 mm, center: [0, -7.6 mm]) }
+  pins = extrude(pin_plan, 11.1 mm)
+  sketch plan on xy(11 mm) { outline = rect(21.5 mm, 17.8 mm, corner: 2 mm) }
+  body = extrude(plan, 1.2 mm)
+  sketch tip_plan on body.top { tips = rect(16 mm, 0.7 mm, center: [0, 7.6 mm]) + rect(16 mm, 0.7 mm, center: [0, -7.6 mm]) }
+  tips = extrude(tip_plan, 1.8 mm)
+  frame foot = place(pins.bottom, at: [0, 0])
+}

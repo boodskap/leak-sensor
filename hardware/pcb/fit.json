@@ -1,0 +1,9 @@
+{
+ "case": "../leak_puck.step",
+ "z": 8.0,
+ "ignore": [
+  "Circuit board",
+  "XIAO nRF52840",
+  "LoRa radio"
+ ]
+}

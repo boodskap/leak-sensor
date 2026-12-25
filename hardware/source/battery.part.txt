@@ -5,8 +5,8 @@ part "Battery" {
   mass 20 g
   color "#b9bec4"
   // rough: outline only, from the seller's stated size
-  param x = 35 mm in 3..100 mm "Length"
-  param y = 30 mm in 3..100 mm "Width"
+  param x = 30 mm in 3..100 mm "Length"
+  param y = 35 mm in 3..100 mm "Width"
   param z = 10 mm in 1..60 mm "Height"
   sketch plan on xy { outline = rect(x, y, corner: 1.5 mm) }
   body = extrude(plan, z)
