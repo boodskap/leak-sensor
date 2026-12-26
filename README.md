@@ -4,6 +4,10 @@ A small battery puck that lies on the floor under a sink, a washing machine or a
 
 ![The leak puck in its cradle, beside the optional probe on a lead](docs/images/puck.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a first prototype. The program compiles and its logic is tested on a computer, but nothing has been printed, no circuit board has been made, and nothing has run on real boards yet. Have someone qualified check the design and the wiring before you use it.
 
@@ -86,9 +90,7 @@ Use a 0.4 mm nozzle, 0.2 mm layers and 4 walls. Print the tub with 30% infill an
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#leak-sensor).
 
 The board is 30 × 37 mm and replaces all the hand wiring. The two radio boards are the same bought ones, now side by side, and the program does not change. It also protects the XIAO against a reversed battery.
 
