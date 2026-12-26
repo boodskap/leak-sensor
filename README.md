@@ -97,6 +97,8 @@ The board is 30 × 37 mm and replaces all the hand wiring. The two radio boards 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it. Measure your radio kit first too: the height of its sockets (8.5 mm) is assumed.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/leak_puck_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, [the schematic](hardware/pcb/fabrication/leak_puck_schematic.pdf), [an assembly drawing](hardware/pcb/fabrication/leak_puck_assembly_drawing.pdf), [the files for the board maker](hardware/pcb/fabrication/leak_puck_gerbers.zip), and the parts and placement lists. Order it with 2 layers, 1.6 mm thick, with a lead-free finish. The shop part numbers are left empty: choose them, and check each part's direction in the maker's preview.
 
 | Socket | What goes in |
